@@ -24,7 +24,7 @@ export default async function Page() {
             {/* For adding an Black overlay to create Readability of text */}
             <div className="absolute inset-0 bg-black/50"></div>
 
-            <div className="relative flex flex-col gap-2 items-center px-8 text-center">
+            <div className="relative flex flex-col gap-2 items-center justify-center px-8 text-center">
 
                 <p>
                     <span className={`${galada.className} text-4xl text-white`}>&ldquo; </span>

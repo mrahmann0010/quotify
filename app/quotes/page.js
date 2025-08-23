@@ -10,6 +10,9 @@ const galada = Galada({
     display:"swap",
 });
 
+// Always getting fresh data
+export const revalidate = 0;
+
 export default async function Page() {
     const { quote, authorID } = await fetchRandomQuotes();
     const { nativeName }  = await fetchAuthorByID(authorID);

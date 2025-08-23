@@ -1,14 +1,31 @@
+import { Galada } from "next/font/google";
 import { fetchRandomQuotes } from "@/app/_lib/data-services";
+import { fetchAuthorByID } from "@/app/_lib/data-services";
+
+import RefreshButton from "../_components/RefreshButton";
+
+const galada = Galada({
+    subsets:["bengali"],
+    weight:"400",
+    display:"swap",
+});
 
 export default async function Page() {
-    const { quote, authorName } = await fetchRandomQuotes();
-    console.log(quote, authorName);
-    return(
-        <section className="bg-[url('/imgs/p2.jpeg')] bg-cover bg-center h-screen">
+    const { quote, authorID } = await fetchRandomQuotes();
+    const { nativeName }  = await fetchAuthorByID(authorID);
 
-            <div className="flex flex-col gap-2 items-center">
-                <p className="text-2xl font-galada">{quote}</p>
-                <p className="text-xl">{authorName}</p>
+    return(
+        <section className="relative w-screen overflow-hidden bg-[url('/imgs/p3.jpeg')] bg-cover bg-center h-screen overflow-hidden flex items-center" 
+        style={{ height: '100dvh' }}>
+
+            {/* For adding an Black overlay to create Readability of text */}
+            <div className="absolute inset-0 bg-black/50"></div>
+
+            <div className="relative flex flex-col gap-2 items-center px-8 text-center">
+                <p className={`${galada.className} text-3xl text-white font-galada drop-shadow-lg`}>{ quote }</p>
+                <p className="text-xl text-white drop-shadow-md">{ nativeName }</p>
+
+                <RefreshButton />
             </div>
             
         </section>

@@ -1,11 +1,12 @@
 import { fetchRandomQuotes } from "@/app/_lib/data-services";
 
 export default async function Page() {
-    const quote = await fetchRandomQuotes();
-    console.log(quote);
+    const { quote, authorName } = await fetchRandomQuotes();
+    console.log(quote, authorName);
     return(
-        <h1>
-            Thus is the quote page
-        </h1>
-    )
+        <section>
+            <h1>{quote}</h1>
+            <h2>{authorName}</h2>
+        </section>
+    );
 }

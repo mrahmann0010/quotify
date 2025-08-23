@@ -6,4 +6,3 @@ export async function fetchRandomQuotes () {
     const quote = json.data.quote;
     return quote;
 }
-

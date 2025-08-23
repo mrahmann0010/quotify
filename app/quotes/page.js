@@ -24,9 +24,9 @@ export default async function Page() {
             <div className="relative flex flex-col gap-2 items-center px-8 text-center">
 
                 <p>
-                    <span className={`${galada.className} text-4xl text-white`}>" </span>
+                    <span className={`${galada.className} text-4xl text-white`}>&ldquo; </span>
                     <span className={`${galada.className} text-3xl text-white font-galada drop-shadow-lg`}>{ quote }</span>
-                    <span className={`${galada.className} text-4xl text-white`}> "</span>
+                    <span className={`${galada.className} text-4xl text-white`}> &rdquo;</span>
                 </p>
                 
                 <p className="text-xl text-white drop-shadow-md">{ nativeName }</p>

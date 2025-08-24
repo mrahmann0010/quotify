@@ -14,8 +14,7 @@ const lora = Lora({
 
 function page() {
     return (
-        <section className="relative w-screen overflow-hidden bg-[url('/imgs/p4.jpeg')] bg-cover bg-center h-screen overflow-hidden" 
-            style={{ height: '100dvh' }}
+        <section className="relative w-screen overflow-hidden bg-[url('/imgs/p4.jpeg')] bg-cover bg-center min-h-screen pb-8"
         >
             {/* For adding an Black overlay to create Readability of text */}
             <div className="absolute inset-0 bg-black/70"></div>
@@ -63,7 +62,7 @@ function page() {
                     Motivation
                     </h2>
                     <p className="text-lg leading-relaxed text-gray-300">
-                    👑 💍 💎
+                    👑  💍  💎
                     </p>
                 </div>
             </div>

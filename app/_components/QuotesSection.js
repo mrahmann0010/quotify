@@ -65,9 +65,9 @@ const QuoteBody = ({quote, author, loadQuote}) => {
             transition={{ duration: 0.8 }}
         >
                 <p>
-                    <span className={`${galada.className} text-4xl text-white`}>&ldquo; </span>
+                    <span className={`${galada.className} text-4xl text-white`}>&ldquo;</span>
                     <span className={`${galada.className} text-3xl text-white font-galada drop-shadow-lg`}>{ quote }</span>
-                    <span className={`${galada.className} text-4xl text-white`}> &rdquo;</span>
+                    <span className={`${galada.className} text-4xl text-white`}>&rdquo;</span>
                 </p>
 
                 <p className="text-xl text-white drop-shadow-md">{ author }</p>

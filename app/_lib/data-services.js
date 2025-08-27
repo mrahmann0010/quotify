@@ -21,6 +21,28 @@ export async function fetchAuthorByID ( authorID ) {
 
 
 
+// ------------------------ //
+// This Section is for quotesByOther
+
+// Fetch Quotes By Uploader Name
+export async function fetchQuotesByUploaderName ( uploaderName ) {
+    const endPoint = '/api/quotesbyother/uploader';
+    if(!uploaderName) return [];
+
+    const res = await fetch(`${endPoint}/${uploaderName}`);
+    // console.log(res);
+
+    if(!res.ok) {
+        console.error(`Error fetching quotes by uploader ${uploaderName}`);
+        return [];
+    }
+
+    const data = await res.json();
+    // console.log(data);
+    return data; //array of quotes
+}
+
+
 
 // Prev ------
 // export async function fetchRandomQuotes () {

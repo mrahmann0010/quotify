@@ -11,6 +11,10 @@ const nextConfig = {
         source: '/api/authors/authorbyid/:authorID',
         destination: 'https://my-quotes-col.onrender.com/api/v1/authors/authorbyid/:authorID',
       },
+      {
+        source:'/api/quotesbyother/uploader/:uploaderName',
+        destination:'https://my-quotes-col.onrender.com/api/v1/quotesbyother/uploader/:uploaderName',
+      }
     ]
   },
 }
@@ -30,3 +34,7 @@ export default nextConfig
 // const nextConfig = {};
 
 // export default nextConfig;
+
+
+// Create a Quote
+// router.post('/', quotesController.createQuote);

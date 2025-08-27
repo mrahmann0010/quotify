@@ -105,17 +105,3 @@ const QuoteLoadingDis = () => {
     </div>
   )
 };
-
-
-
-// Prev Version
-// const QuoteLoadingDis = () => {
-//     return (
-//         <motion.div className="relative w-full h-full flex justify-center items-center px-8 text-center"
-//         animate={{ y: [0, -15, 0] }}
-//       transition={{ repeat: Infinity, duration: 2 }}
-//         >
-//             <p className="text-white text-2xl font-medium">উক্তির খোঁজ চলছে...</p>
-//         </motion.div>
-//     )
-// }

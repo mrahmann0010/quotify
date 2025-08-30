@@ -14,6 +14,10 @@ const nextConfig = {
       {
         source:'/api/quotesbyother/uploader/:uploaderName',
         destination:'https://my-quotes-col.onrender.com/api/v1/quotesbyother/uploader/:uploaderName',
+      },
+      {
+        source:'/api/quotesbyother',
+        destination:'https://my-quotes-col.onrender.com/api/v1/quotesbyother/',
       }
     ]
   },

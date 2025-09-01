@@ -20,7 +20,6 @@ export async function fetchAuthorByID ( authorID ) {
 }
 
 
-
 // ------------------------ //
 // This Section is for quotesByOther
 
@@ -42,7 +41,33 @@ export async function fetchQuotesByUploaderName ( uploaderName ) {
     return data; //array of quotes
 }
 
+// Upload Quotes to DB
 
-export async function uploadQuotesByUploaderName () {
-    
+export async function uploadQuotesByUploaderName(quote, authorName, uploadedBy, tags = []) {
+    const uploadEndPoint = '/api/quotesbyother';
+
+    try {
+        const res = await fetch(uploadEndPoint, {
+            method:'POST',
+            headers:{
+                'Content-Type':'application/json',
+            },
+            body: JSON.stringify({
+                quote: quote.trim(),
+                authorName: authorName.trim(),
+                uploadedBy: uploadedBy.trim().toLowerCase(), // ✔️ keeping consistency with schema
+                tags,
+            }),
+        });
+
+        console.log("I am called");
+        console.log(res);
+
+        if(!res.ok) throw new Error('Failed to upload your Quote');
+        const data = await res.json();
+        return {success:true, data};
+    } catch (error) {
+        console.error(error.message);
+        return {success:false, error:error.message};
+    }
 }

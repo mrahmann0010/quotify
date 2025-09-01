@@ -1,13 +1,27 @@
 "use client"
 
-import { useState, useEffect } from "react";
-
+import { useState, useEffect, useCallback } from "react";
 import { fetchQuotesByUploaderName } from "../_lib/data-services"
+import QuoteBody from "./QuoteBody";
+import QuoteLoadingDis from "./QuoteLoadingDis";
 
 export default function QuotesByOtherSection({uploaderName}) {
     const [quotes, setQuotes] = useState([]);
     const [loading, setLoading] = useState(false);
+    const [currentQuote, setCurrentQuote] = useState(null);
 
+    // Function to pick a random quote
+    const loadQuote = useCallback(()=> {
+        if (!quotes || quotes.length === 0) return; // do nothing if quotes not loaded
+
+        // const random = pickRandomQuote(quotes); Prev call - only one parameter was used
+        const random = pickRandomQuote(quotes, currentQuote);
+        if(random) setCurrentQuote(random);
+        
+    }, [quotes]);
+
+
+    // Fetch Quotes when uploader Name changes
     useEffect(()=>{
         if(!uploaderName) return;
 
@@ -15,8 +29,13 @@ export default function QuotesByOtherSection({uploaderName}) {
             setLoading(true);
             try {
                 const quotesData = await fetchQuotesByUploaderName(uploaderName);
-                console.log(quotesData);
                 setQuotes(quotesData);
+                console.log(quotesData);
+
+                // Pick a randomQuote automatically
+                // const random = pickRandomQuote(quotesData); -- Prev version
+                const random = pickRandomQuote(quotesData, currentQuote);
+                if(random) setCurrentQuote(random);
             } catch (error) {
                 console.log(error);
             } finally {
@@ -26,16 +45,53 @@ export default function QuotesByOtherSection({uploaderName}) {
 
         loadQuotes();
     },[uploaderName]);
-    return (
-        <div>
 
-            {/* {quotes.map((item, index) =>(
-                // <h1 className="text-4xl text-green-500 p-2" key={index}>{item.quote}</h1>
-                // <h2 className="text-2xl text-yellow-600 p-2" key={index}>{item}</h2>
-                // <h2 className="text-2xl text-red-600 p-2" key={index}></h2>
-            ))} */}
-            {/* <h1 className="text-4xl text-green-500 p-2">Quote</h1>
-             */}
-        </div>
+    if(loading || !currentQuote) {
+        return (
+            <>
+                <QuoteLoadingDis />
+            </>
+        )
+    }
+
+    return (
+        <>
+            <QuoteBody quote={currentQuote.quote} author={currentQuote.author} loadQuote={loadQuote}/>
+        </>
     )
 }
+
+
+
+
+
+
+function pickRandomQuote(quotesArray, excludeQuote = null) {
+  if (!quotesArray || quotesArray.length === 0) return null;
+
+  let randomQuote;
+  do {
+    const randomIndex = Math.floor(Math.random() * quotesArray.length);
+    randomQuote = quotesArray[randomIndex];
+  } while (quotesArray.length > 1 && randomQuote.quote === excludeQuote?.quote);
+
+  return {
+    quote: randomQuote.quote,
+    author: randomQuote.author,
+    uploadedBy: randomQuote.uploadedBy,
+  };
+}
+
+
+// Prev Version
+// function pickRandomQuote (quotesArray) {
+//     if(!quotesArray || quotesArray.length === 0) return null;
+//     const randomIndex = Math.floor(Math.random() * quotesArray.length);
+//     const randomQuote = quotesArray[randomIndex];
+
+//     return {
+//         quote:randomQuote.quote,
+//         author:randomQuote.author,
+//         uploadedBy: randomQuote.uploadedBy,
+//     };
+// }

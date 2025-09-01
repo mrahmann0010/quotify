@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { uploadQuotesByUploaderName } from "../_lib/data-services";
 
 export default function QuoteUpload() {
 
@@ -9,8 +10,6 @@ export default function QuoteUpload() {
     const [uploadedBy, setUploadedBy] = useState("");
     const [tags, setTags] = useState([]);
     const [responseMessage, setResponseMessage] = useState("");
-
-    const uploadEndPoint = '/api/quotesbyother';
 
     const quoteUploader = async (event) => {
         event.preventDefault();
@@ -22,39 +21,22 @@ export default function QuoteUpload() {
 
         setLoading(true);
         setResponseMessage("Uploading...");
-
-        try {
-            const res = await fetch( uploadEndPoint, {
-                method:'POST',
-                headers:{
-                    'Content-Type':'application/json'
-                },
-                body:JSON.stringify({
-                    quote: quote.trim(),
-                    authorName: authorName.trim(),
-                    uploadedBy: uploadedBy.trim().toLowerCase(), // ✔️ keeping consistency with schema
-                    tags,
-                }),
-            });
         
-            if(!res.ok) throw new Error('Failed to upload your Quote');
-            const data = await res.json();
-            setResponseMessage('Quote has been uploaded successfully!');
-            console.log(responseMessage);
+        const result = await uploadQuotesByUploaderName(quote, authorName, uploadedBy, tags);
 
-            // Reset Form
+        if(result.success) {
+            setResponseMessage("✅ Quote has been successfully uploaded");
+
+            // Reset form
             setQuote("");
             setAuthorName("");
             setUploadedBy("");
             setTags([]);
-        
-        } catch (error) {
-            console.log(error.message);
-            setResponseMessage('❌ Failed to Upload');
-        } finally {
-            setLoading(false);
-            setResponseMessage("");
+        } else {
+            setResponseMessage("❌ Failed to Upload the quote");
         }
+        setLoading(false);
+        setResponseMessage("");
     }
 
     return (

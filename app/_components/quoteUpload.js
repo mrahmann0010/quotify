@@ -1,8 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { uploadQuotesByUploaderName } from "../_lib/data-services";
+import toast from "react-hot-toast";
 
 export default function QuoteUpload() {
+
+    // For avoiding hydration mismatch
+    const [hasMounted, setHasMounted] = useState(false);
 
     const [loading, setLoading] = useState(false);
     const [quote, setQuote] = useState("");
@@ -13,21 +17,35 @@ export default function QuoteUpload() {
     const [source, setSource] = useState("");
     const [responseMessage, setResponseMessage] = useState("");
 
+    useEffect(()=>{
+        setHasMounted(true);
+    },[]);
+
+    if(!hasMounted) {
+        return null;
+    }
+
     const quoteUploader = async (event) => {
         event.preventDefault();
 
         if(!quote.trim() || !uploadedBy.trim() || !language.trim()) {
+            toast.error("❌ Please fill in all required fields!");
             setResponseMessage("❌ Please fill in all required fields!");
             return;
         } // ⭐️ basic client side validation
 
-        setLoading(true);
         setResponseMessage("Uploading...");
         
+        const toastId = toast.loading("📤 Uploading your quote...");
+        
+        setLoading(true);
+
         const result = await uploadQuotesByUploaderName(quote, authorName, uploadedBy, tags, language, source);
 
         if(result.success) {
             setResponseMessage("✅ Quote has been successfully uploaded");
+            toast.success("Quote uploaded successfully", {id: toastId});
+
             setTimeout(() => {
                 setResponseMessage("");
             }, 3000);
@@ -41,6 +59,7 @@ export default function QuoteUpload() {
             setTags([]);
         } else {
             setResponseMessage("❌ Failed to Upload the quote");
+            toast.error("❌ Failed to upload the quote", { id:toastId});
         }
         setLoading(false);
     }
@@ -62,12 +81,11 @@ export default function QuoteUpload() {
             </div>
 
             <div className="py-2">
-                <label htmlFor="author" className="block font-medium mb-1 text-white">Author</label>
+                <label htmlFor="author" className="block font-medium mb-1 text-white">Author (Optional)</label>
                 <input
                     type="text"
                     id="author"
                     value={authorName}
-                    required
                     className="w-full p-2 border rounded-lg text-white
                     placeholder-gray-400
                     focus:outline-none focus:border-green-500 focus:ring-0.5 focus:ring-green-500"

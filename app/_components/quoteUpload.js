@@ -9,12 +9,14 @@ export default function QuoteUpload() {
     const [authorName, setAuthorName] = useState("");
     const [uploadedBy, setUploadedBy] = useState("");
     const [tags, setTags] = useState([]);
+    const [language, setLanguage] = useState("english"); //default value
+    const [source, setSource] = useState("");
     const [responseMessage, setResponseMessage] = useState("");
 
     const quoteUploader = async (event) => {
         event.preventDefault();
 
-        if(!quote.trim() || !authorName.trim() || !uploadedBy.trim()) {
+        if(!quote.trim() || !uploadedBy.trim() || !language.trim()) {
             setResponseMessage("❌ Please fill in all required fields!");
             return;
         } // ⭐️ basic client side validation
@@ -22,21 +24,25 @@ export default function QuoteUpload() {
         setLoading(true);
         setResponseMessage("Uploading...");
         
-        const result = await uploadQuotesByUploaderName(quote, authorName, uploadedBy, tags);
+        const result = await uploadQuotesByUploaderName(quote, authorName, uploadedBy, tags, language, source);
 
         if(result.success) {
             setResponseMessage("✅ Quote has been successfully uploaded");
+            setTimeout(() => {
+                setResponseMessage("");
+            }, 3000);
 
             // Reset form
             setQuote("");
             setAuthorName("");
             setUploadedBy("");
+            setLanguage("english");
+            setSource("");
             setTags([]);
         } else {
             setResponseMessage("❌ Failed to Upload the quote");
         }
         setLoading(false);
-        setResponseMessage("");
     }
 
     return (
@@ -82,6 +88,40 @@ export default function QuoteUpload() {
                     onChange={(e)=>setUploadedBy(e.target.value)}
                 />
             </div>
+
+            {/* For Language and Source */}
+
+            <div className="py-2">
+                <label htmlFor="language" className="block font-medium mb-1 text-white">Language</label>
+                <select
+                    type="text"
+                    id="language"
+                    value={language}
+                    required
+                    className="w-full p-2 border rounded-lg text-white
+                    placeholder-gray-400
+                    focus:outline-none focus:border-green-500 focus:ring-0.5 focus:ring-green-500"
+                    onChange={(e)=>setLanguage(e.target.value)}
+                >
+                    <option value="english">English</option>
+                    <option value="bangla">Bangla</option>
+                </select>
+            </div>
+
+            <div className="py-2">
+                <label htmlFor="source" className="block font-medium mb-1 text-white">Source (Optional)</label>
+                <input
+                    type="text"
+                    id="source"
+                    value={source}
+                    placeholder="e.g., Book name, speech, etc."
+                    className="w-full p-2 border rounded-lg text-white
+                     placeholder-gray-400
+                    focus:outline-none focus:border-green-500 focus:ring-0.5 focus:ring-green-500"
+                    onChange={(e) => setSource(e.target.value)}
+                />
+                </div>
+
 
             <div className="py-1 flex justify-center">
                 <button

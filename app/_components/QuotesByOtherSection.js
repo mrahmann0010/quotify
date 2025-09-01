@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { fetchQuotesByUploaderName } from "../_lib/data-services"
 import QuoteBody from "./QuoteBody";
 import QuoteLoadingDis from "./QuoteLoadingDis";
+import QuoteBodyForOthers from "./QuoteBodyForOthers";
 
 export default function QuotesByOtherSection({uploaderName}) {
     const [quotes, setQuotes] = useState([]);
@@ -16,6 +17,7 @@ export default function QuotesByOtherSection({uploaderName}) {
 
         // const random = pickRandomQuote(quotes); Prev call - only one parameter was used
         const random = pickRandomQuote(quotes, currentQuote);
+        console.log('From Random Quote: ', random);
         if(random) setCurrentQuote(random);
         
     }, [quotes]);
@@ -30,12 +32,13 @@ export default function QuotesByOtherSection({uploaderName}) {
             try {
                 const quotesData = await fetchQuotesByUploaderName(uploaderName);
                 setQuotes(quotesData);
-                console.log(quotesData);
+                // console.log(quotesData);
 
-                // Pick a randomQuote automatically
+                // Pick a randomQuote automatically & Immediately
                 // const random = pickRandomQuote(quotesData); -- Prev version
                 const random = pickRandomQuote(quotesData, currentQuote);
                 if(random) setCurrentQuote(random);
+                
             } catch (error) {
                 console.log(error);
             } finally {
@@ -56,7 +59,8 @@ export default function QuotesByOtherSection({uploaderName}) {
 
     return (
         <>
-            <QuoteBody quote={currentQuote.quote} author={currentQuote.author} loadQuote={loadQuote}/>
+            {/* <QuoteBody quote={currentQuote.quote} author={currentQuote.author} loadQuote={loadQuote}/> */}
+            <QuoteBodyForOthers currentQuote={currentQuote} loadQuote={loadQuote}/>
         </>
     )
 }
@@ -76,9 +80,7 @@ function pickRandomQuote(quotesArray, excludeQuote = null) {
   } while (quotesArray.length > 1 && randomQuote.quote === excludeQuote?.quote);
 
   return {
-    quote: randomQuote.quote,
-    author: randomQuote.author,
-    uploadedBy: randomQuote.uploadedBy,
+    ...randomQuote
   };
 }
 

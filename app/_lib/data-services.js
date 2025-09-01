@@ -43,9 +43,12 @@ export async function fetchQuotesByUploaderName ( uploaderName ) {
 
 // Upload Quotes to DB
 
-export async function uploadQuotesByUploaderName(quote, authorName, uploadedBy, tags = []) {
+export async function uploadQuotesByUploaderName(quote, authorName, uploadedBy, tags = [], language, source = "") {
     const uploadEndPoint = '/api/quotesbyother';
-
+    
+    if (!quote || !uploadedBy || !language) {
+        return { success: false, error: 'Missing required fields' };
+    }
     try {
         const res = await fetch(uploadEndPoint, {
             method:'POST',
@@ -57,6 +60,8 @@ export async function uploadQuotesByUploaderName(quote, authorName, uploadedBy, 
                 authorName: authorName.trim(),
                 uploadedBy: uploadedBy.trim().toLowerCase(), // ✔️ keeping consistency with schema
                 tags,
+                language,
+                source: source.trim(),
             }),
         });
 

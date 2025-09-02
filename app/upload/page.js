@@ -20,16 +20,16 @@ export default function page() {
         <section className="relative w-screen overflow-hidden min-h-screen">
 
             {/* Background Div */}
-            <div className="absolute inset-0 bg-cover bg-center filter blur-sm"
-                style={{ backgroundImage: "url('/imgs/upload.webp')" }}
+            <div className="absolute inset-0 bg-cover bg-center filter blur-xs"
+                style={{ backgroundImage: "url('/imgs/8.jpg')" }}
             ></div>
 
             {/* Optional dark overlay */}
-            <div className="absolute inset-0 bg-black/20"></div>
+            <div className="absolute inset-0 bg-black/35"></div>
 
-            <div className="flex flex-col gap-2 mt-6">
+            <div className="flex flex-col gap-2 mt-6 px-5">
                 <h2 className={`${playfairDisplay.className} relative text-3xl text-white font-bold text-center`}>Upload Quotes</h2>
-                <h3 className={`${lora.className} relative text-xl text-white font-bold text-center`}>You can upload your quote here!</h3>
+                <h3 className={`${lora.className} relative text-xl text-white font-medium text-center`}>Upload your favourite quotes here!</h3>
             </div>
             
             <QuoteUpload />

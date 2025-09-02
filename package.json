@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "daisyui": "^5.1.4",
     "framer-motion": "^12.23.12",
     "next": "15.3.5",
     "react": "^19.0.0",

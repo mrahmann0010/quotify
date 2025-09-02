@@ -15,7 +15,7 @@ export default function QuoteUpload() {
     const [tags, setTags] = useState([]);
     const [language, setLanguage] = useState("english"); //default value
     const [source, setSource] = useState("");
-    const [responseMessage, setResponseMessage] = useState("");
+    // const [responseMessage, setResponseMessage] = useState("");
 
     useEffect(()=>{
         setHasMounted(true);
@@ -30,11 +30,11 @@ export default function QuoteUpload() {
 
         if(!quote.trim() || !uploadedBy.trim() || !language.trim()) {
             toast.error("❌ Please fill in all required fields!");
-            setResponseMessage("❌ Please fill in all required fields!");
+            // setResponseMessage("❌ Please fill in all required fields!");
             return;
         } // ⭐️ basic client side validation
 
-        setResponseMessage("Uploading...");
+        // setResponseMessage("Uploading...");
         
         const toastId = toast.loading("📤 Uploading your quote...");
         
@@ -43,12 +43,12 @@ export default function QuoteUpload() {
         const result = await uploadQuotesByUploaderName(quote, authorName, uploadedBy, tags, language, source);
 
         if(result.success) {
-            setResponseMessage("✅ Quote has been successfully uploaded");
+            // setResponseMessage("✅ Quote has been successfully uploaded");
             toast.success("Quote uploaded successfully", {id: toastId});
 
-            setTimeout(() => {
-                setResponseMessage("");
-            }, 3000);
+            // setTimeout(() => {
+            //     setResponseMessage("");
+            // }, 3000);
 
             // Reset form
             setQuote("");
@@ -58,7 +58,7 @@ export default function QuoteUpload() {
             setSource("");
             setTags([]);
         } else {
-            setResponseMessage("❌ Failed to Upload the quote");
+            // setResponseMessage("❌ Failed to Upload the quote");
             toast.error("❌ Failed to upload the quote", { id:toastId});
         }
         setLoading(false);

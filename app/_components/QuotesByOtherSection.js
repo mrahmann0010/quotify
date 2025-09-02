@@ -37,6 +37,7 @@ export default function QuotesByOtherSection({uploaderName}) {
                 // Pick a randomQuote automatically & Immediately
                 // const random = pickRandomQuote(quotesData); -- Prev version
                 const random = pickRandomQuote(quotesData, currentQuote);
+                console.log('From immediate', random);
                 if(random) setCurrentQuote(random);
                 
             } catch (error) {
@@ -59,7 +60,13 @@ export default function QuotesByOtherSection({uploaderName}) {
 
     return (
         <>
+            {/* <QuoteBody quoteForOther={currentQuote} loadQuote={loadQuote}/> */}
+
+            {/* Prev Version of QuoteBody */}
             {/* <QuoteBody quote={currentQuote.quote} author={currentQuote.author} loadQuote={loadQuote}/> */}
+
+
+            {/* This one has to be developed for new Interface */}
             <QuoteBodyForOthers currentQuote={currentQuote} loadQuote={loadQuote}/>
         </>
     )

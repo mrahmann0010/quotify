@@ -11,7 +11,11 @@ const galada = Galada({
     display:"swap",
 });
 
-const QuoteBody = ({quote, author, loadQuote}) => {
+// Adding some props to this function, that is necessary for QuotebyOther Section.
+// Newly added prop -> quoteBodyForOther
+
+
+const QuoteBody = ({quote, author, loadQuote, quoteForOther}) => {
     return(
         <motion.div className="relative flex flex-col gap-2 items-center justify-center px-8 text-center"
             initial={{ opacity: 0 }}

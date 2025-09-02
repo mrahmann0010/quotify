@@ -10,7 +10,7 @@ export default async function page({ params }) {
     const safeUploaderName = uploaderName.toLowerCase();
 
     return (
-        <section className="relative w-screen overflow-hidden bg-[url('/imgs/p2.jpeg')] bg-cover bg-center h-screen overflow-hidden flex items-center" 
+        <section className="relative w-screen overflow-hidden bg-[url('/imgs/p2.jpeg')] bg-cover bg-center min-h-screen overflow-hidden flex items-center justify-center" 
             style={{ height: '100dvh' }}
         >
             {/* For adding an Black overlay to create Readability of text */}

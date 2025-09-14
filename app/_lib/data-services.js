@@ -76,3 +76,19 @@ export async function uploadQuotesByUploaderName(quote, authorName, uploadedBy, 
         return {success:false, error:error.message};
     }
 }
+
+
+// Fetch Uploaders
+export async function fetchUploaders () {
+    const endPoint = '/api/quotesbyother/uploaders';
+    try {
+        const res = await fetch(endPoint, {cache:"no-store"});
+        if(!res.ok) throw new Error('Uploaders can not be retrieved!');
+
+        const data = await res.json();
+        return data.data;
+    } catch (error) {
+        console.log(error.message);
+        return [];
+    }
+}

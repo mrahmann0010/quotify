@@ -18,6 +18,10 @@ const nextConfig = {
       {
         source:'/api/quotesbyother',
         destination:'https://my-quotes-col.onrender.com/api/v1/quotesbyother/',
+      },
+      {
+        source:'/api/quotesbyother/uploaders',
+        destination:'https://my-quotes-col.onrender.com/api/v1/quotesbyother/uploaders',
       }
     ]
   },

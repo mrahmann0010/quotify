@@ -38,6 +38,7 @@ import { fetchQuotesByAuthor } from "@/app/_lib/data-services";
 export default function AuthorItem({ author }) {
   const [quoteCount, setQuoteCount] = useState(null);
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     async function loadQuoteCount() {
       try {

@@ -36,6 +36,14 @@ const nextConfig = {
         destination:
           "https://my-quotes-col.onrender.com/api/v1/quotes/byauthor/:authorID",
       },
+      {
+        source: "/api/reviews",
+        destination: "https://my-quotes-col.onrender.com/api/v1/reviews",
+      },
+      {
+        source: "/api/reviews/:id",
+        destination: "https://my-quotes-col.onrender.com/api/v1/reviews/:id",
+      },
     ];
   },
 };

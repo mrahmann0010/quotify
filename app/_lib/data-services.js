@@ -127,3 +127,25 @@ export async function fetchQuotesByAuthor(authorID) {
   const json = await res.json();
   return json.data.quotesByAuthor;
 }
+
+// For Reviews
+export async function fetchAllReviews() {
+  const res = await fetch(`/api/reviews`);
+  if (!res.ok) throw new Error("Failed to fetch Reviews!");
+  const json = await res.json();
+  return json;
+}
+
+// Get Review by ID
+export async function fetchReviewByID(reviewID) {
+  if (!reviewID) throw new Error("Review ID is required");
+
+  const res = await fetch(`/api/reviews/${reviewID}`);
+
+  if (!res.ok) {
+    throw new Error(`Failed to fetch review with ID: ${reviewID}`);
+  }
+
+  const json = await res.json();
+  return json;
+}

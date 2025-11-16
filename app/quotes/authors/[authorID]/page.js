@@ -338,7 +338,7 @@ export default function AuthorQuotesPage({ params }) {
             className="p-5 rounded-xl bg-white/10 backdrop-blur-sm border border-white/10 shadow-md"
           >
             <p className="text-white leading-relaxed text-lg font-light tracking-wide">
-              {quote.quote}
+              {`"${quote.quote}"`}
             </p>
           </div>
         ))}

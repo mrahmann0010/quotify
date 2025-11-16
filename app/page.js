@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Playfair_Display, Lora } from "next/font/google";
+import Footer from "./_components/General/Footer";
 
 const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
@@ -17,7 +18,7 @@ const lora = Lora({
 
 export default function HomePage() {
   return (
-    <section className="relative w-screen min-h-screen overflow-hidden flex flex-col items-center justify-center px-5 py-10">
+    <section className="relative w-screen min-h-screen overflow-hidden flex flex-col items-center justify-center px-5 py-20">
       {/* Background */}
       <div
         className="fixed inset-0 -z-10 bg-cover bg-center filter blur-sm"
@@ -64,6 +65,7 @@ export default function HomePage() {
           </Link>
         </div>
       </div>
+      <Footer />
     </section>
   );
 }

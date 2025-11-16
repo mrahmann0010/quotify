@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { fetchUserQuotes } from "@/app/_lib/data-services"; // your API service
+import {
+  fetchAllQuotesByUploaders,
+  fetchUserQuotes,
+} from "@/app/_lib/data-services"; // your API service
 import { motion } from "framer-motion";
 
 export default function UserUploadedQuotes() {
@@ -11,7 +14,7 @@ export default function UserUploadedQuotes() {
   useEffect(() => {
     async function loadQuotes() {
       try {
-        const data = await fetchUserQuotes();
+        const data = await fetchAllQuotesByUploaders();
         // Shuffle quotes randomly
         const shuffled = data.sort(() => 0.5 - Math.random());
         setQuotes(shuffled);
@@ -38,11 +41,11 @@ export default function UserUploadedQuotes() {
     );
   }
 
-  const initialQuotes = quotes.slice(0, 10);
+  const initialQuotes = quotes.slice(0, 6);
   const hasMore = quotes.length > 10;
 
   return (
-    <section className="relative w-full min-h-screen px-5 py-10">
+    <section className="relative w-full min-h-screen px-5 py-16">
       {/* Fixed background */}
       <div
         className="fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat"
@@ -75,7 +78,8 @@ export default function UserUploadedQuotes() {
               — {quote.authorName}{" "}
               {quote.uploadedBy && (
                 <span className="italic text-blue-200">
-                  (uploaded by {quote.uploadedBy})
+                  (uploaded by{" "}
+                  {quote.uploadedBy.replace(/\b\w/g, (c) => c.toUpperCase())})
                 </span>
               )}
             </p>

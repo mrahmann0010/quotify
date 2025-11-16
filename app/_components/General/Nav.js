@@ -160,7 +160,7 @@ export default function Navbar() {
         pointer-events-auto transition-all duration-500
         ${
           scrolled
-            ? "bg-black/50 backdrop-blur-lg px-4 py-3 rounded-full"
+            ? "bg-black/50 backdrop-blur-lg px-4 py-4 rounded-full"
             : "bg-transparent"
         }
       `}

@@ -149,3 +149,16 @@ export async function fetchReviewByID(reviewID) {
   const json = await res.json();
   return json;
 }
+
+// Get All Quotes Uploaded By Others
+export async function fetchAllQuotesByUploaders() {
+  const res = await fetch(`/api/quotesbyother/all`);
+
+  if (!res.ok) {
+    throw new Error("Failed to fetch quotes");
+  }
+
+  const json = await res.json();
+  console.log(json.data.quotes);
+  return json.data.quotes;
+}

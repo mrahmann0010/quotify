@@ -123,6 +123,16 @@ export default function Navbar() {
             Reviews
           </Link>
         </li>
+        <li>
+          <Link
+            href="/signin"
+            className={`${baseClass} ${
+              pathname === "/signin" ? activeClass : ""
+            }`}
+          >
+            Profile
+          </Link>
+        </li>
       </ul>
     </nav>
   );

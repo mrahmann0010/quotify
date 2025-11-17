@@ -23,7 +23,7 @@ export default function Footer() {
           <h3 className="text-lg font-semibold text-yellow-300 mb-2">
             Contact
           </h3>
-          <p className="text-gray-200">mrahmanromel@gmail.com</p>
+          <p className="text-gray-200">mrahmann0010@gmail.com</p>
         </div>
 
         {/* Spotify */}

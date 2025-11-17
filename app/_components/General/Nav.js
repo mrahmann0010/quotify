@@ -94,7 +94,7 @@ export default function Navbar() {
         }
       `}
     >
-      <ul className="flex gap-4 justify-center items-center">
+      <ul className="flex md:gap-4 justify-center items-center">
         <li>
           <Link
             href="/"

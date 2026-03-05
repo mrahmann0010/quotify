@@ -1,57 +1,110 @@
 "use client";
 
+import Link from "next/link";
+
 export default function Footer() {
   return (
-    <footer className="w-full mt-16 bg-transparent text-white overflow-hidden border-t border-white/20 pt-10">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between gap-10 px-4 md:px-0 text-center md:text-left items-center md:items-start">
-        {/* About */}
-        <div className="flex-1 max-w-md">
-          <h3 className="text-lg font-semibold text-yellow-300 mb-2">
-            About Me
+    <footer className="w-full bg-bg-secondary border-t border-border mt-20">
+      {/* Gold rule */}
+      <div className="h-px bg-gradient-to-r from-transparent via-accent-gold/40 to-transparent" />
+
+      {/* Bengali tagline */}
+      <div className="text-center py-6 border-b border-border">
+        <p
+          className="text-text-muted text-sm font-bengali"
+          style={{ fontFamily: "var(--font-hind-siliguri)" }}
+        >
+          &ldquo;যত্ন করে কুড়িয়ে রাখা কয়েকটি কথা — এক টুকরো জীবনের
+          আলো।&rdquo;
+        </p>
+      </div>
+
+      {/* Three-column layout */}
+      <div className="max-w-5xl mx-auto px-5 py-10 grid grid-cols-1 md:grid-cols-3 gap-10">
+        {/* Brand + tagline */}
+        <div>
+          <h3
+            className="text-text-primary text-lg mb-3"
+            style={{ fontFamily: "var(--font-cormorant)" }}
+          >
+            ❧ <span className="text-accent-gold font-semibold">বাংলা</span>
+            Quotes
           </h3>
-          <p className="text-gray-200 leading-relaxed">
-            I&apos;m Moshiur — someone who loves to
-            <span className="text-yellow-300 font-medium"> read</span>,
-            <span className="text-yellow-300 font-medium"> watch movies</span>,
-            and <span className="text-yellow-300 font-medium"> travel</span>.
-            This little corner holds the words that move me.
+          <p className="text-text-secondary text-sm leading-relaxed">
+            A curated collection of Bengali literary wisdom — quotes from
+            legends, uploaded by readers like you.
+          </p>
+          <p className="text-text-muted text-xs mt-3 font-mono-ui">
+            Built with love for Bengali literature.
           </p>
         </div>
 
-        {/* Contact */}
-        <div className="flex-1 max-w-md">
-          <h3 className="text-lg font-semibold text-yellow-300 mb-2">
-            Contact
-          </h3>
-          <p className="text-gray-200">mrahmann0010@gmail.com</p>
+        {/* Navigation links */}
+        <div>
+          <h4
+            className="text-text-muted text-xs tracking-widest uppercase mb-4 font-accent"
+            style={{ fontFamily: "var(--font-playfair-sc)" }}
+          >
+            Navigate
+          </h4>
+          <ul className="flex flex-col gap-2">
+            {[
+              { href: "/", label: "Home" },
+              { href: "/quotes/authors", label: "Quotes by Authors" },
+              { href: "/quotes/randomquote", label: "Random Quote" },
+              { href: "/reviews", label: "Book Reviews" },
+              { href: "/quotesby", label: "Community" },
+              { href: "/upload", label: "Upload a Quote" },
+            ].map(({ href, label }) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  className="text-text-secondary text-sm hover:text-accent-gold transition-colors"
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* Spotify */}
-        <div className="flex-1 max-w-md">
-          <h3 className="text-lg font-semibold text-yellow-300 mb-2">
-            On Repeat 🎧
-          </h3>
+        {/* Community / Contact + Spotify */}
+        <div>
+          <h4
+            className="text-text-muted text-xs tracking-widest uppercase mb-4 font-accent"
+            style={{ fontFamily: "var(--font-playfair-sc)" }}
+          >
+            Connect
+          </h4>
+          <p className="text-text-secondary text-sm mb-1">
+            mrahmann0010@gmail.com
+          </p>
+          <p className="text-text-muted text-xs mb-5">
+            Share the quiet moments. Pass on the words.
+          </p>
 
-          <div className="rounded-xl overflow-hidden shadow-lg shadow-black/30 w-full max-w-sm mx-auto md:mx-0">
+          <div className="rounded-xl overflow-hidden border border-border shadow-lg">
             <iframe
               style={{ borderRadius: "12px" }}
               src="https://open.spotify.com/embed/track/5HNCy40Ni5BZJFw1TKzRsC?utm_source=generator"
               width="100%"
-              height="152"
+              height="80"
               frameBorder="0"
               allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
               loading="lazy"
-            ></iframe>
+            />
           </div>
         </div>
       </div>
 
-      {/* Bottom Line */}
-      <div className="w-full text-center text-gray-400 text-sm mt-12 pb-6">
-        <p className="italic text-gray-300 mt-3 border-l-2 border-yellow-400 md:pl-3 pl-0 md:border-l-2 border-none md:mx-0 mx-auto">
-          “The proper function of man is to live, not to exist. I shall not
-          waste my days in trying to prolong them. I shall use my time.” - Jack
-          London
+      {/* Bottom line */}
+      <div className="border-t border-border px-5 py-5 text-center">
+        <p
+          className="text-text-muted text-xs font-mono-ui"
+          style={{ fontFamily: "var(--font-dm-mono)" }}
+        >
+          © {new Date().getFullYear()} Moshiur Rahman — All words belong to
+          their authors.
         </p>
       </div>
     </footer>

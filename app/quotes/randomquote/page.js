@@ -1,20 +1,9 @@
-import QuotesSection from "../../_components/QuotesSection";
+import RandomQuoteSection from "../../_components/QuotesSection";
 
-// Always getting fresh data
 export const revalidate = 0;
 
 export default async function Page() {
-  return (
-    <section
-      className="relative w-screen overflow-hidden bg-[url('/imgs/p2.jpeg')] bg-cover bg-center h-screen overflow-hidden flex items-center"
-      style={{ height: "100dvh" }}
-    >
-      {/* For adding an Black overlay to create Readability of text */}
-      <div className="absolute inset-0 bg-black/50"></div>
-
-      <QuotesSection />
-    </section>
-  );
+  return <RandomQuoteSection />;
 }
 
 // {/* For adding an Black overlay to create Readability of text */}

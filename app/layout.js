@@ -1,40 +1,93 @@
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
 import NavBar from "./_components/General/Nav";
+import { AuthProvider } from "./_context/AuthContext";
+import {
+  Cormorant_Garamond,
+  EB_Garamond,
+  Hind_Siliguri,
+  DM_Mono,
+  Playfair_Display_SC,
+} from "next/font/google";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
+  weight: ["300", "400", "600"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const ebGaramond = EB_Garamond({
+  variable: "--font-eb-garamond",
   subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+});
+
+const hindSiliguri = Hind_Siliguri({
+  variable: "--font-hind-siliguri",
+  subsets: ["bengali"],
+  weight: ["400", "700"],
+  display: "swap",
+});
+
+const dmMono = DM_Mono({
+  variable: "--font-dm-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+});
+
+const playfairSC = Playfair_Display_SC({
+  variable: "--font-playfair-sc",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  display: "swap",
 });
 
 export const metadata = {
-  title: "Quotify — Your Daily Dose of Inspiration",
+  title: {
+    default: "Quotify — Bengali Literary Quote Collection",
+    template: "%s — Quotify",
+  },
   description:
-    "Discover, save, and share powerful quotes to brighten your day and spark creativity. Quotify makes finding motivation easy and fun!",
+    "Explore timeless Bengali quotes from legendary authors. Discover, save, and share the wisdom of Bengali literature.",
+  openGraph: {
+    title: "Quotify — Bengali Literary Quote Collection",
+    description:
+      "Explore timeless Bengali quotes from legendary authors. Discover, save, and share the wisdom of Bengali literature.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }) {
-  return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <NavBar />
-        {children}
+  const fontVars = [
+    cormorant.variable,
+    ebGaramond.variable,
+    hindSiliguri.variable,
+    dmMono.variable,
+    playfairSC.variable,
+  ].join(" ");
 
-        {/* For React Hot Toaster */}
+  return (
+    <html lang="en" className={fontVars}>
+      <body className="antialiased bg-bg-primary text-text-primary font-body">
+        <AuthProvider>
+          <NavBar />
+          {children}
+        </AuthProvider>
+
         <Toaster
           position="top-right"
           toastOptions={{
             style: {
-              background: "#333",
-              color: "#fff",
+              background: "#231E18",
+              color: "#EDE0C8",
+              border: "1px solid #2E2820",
+              fontFamily: "EB Garamond, serif",
+            },
+            success: {
+              iconTheme: { primary: "#C9A84C", secondary: "#0F0D0A" },
             },
           }}
         />

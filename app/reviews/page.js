@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { fetchAllReviews } from "@/app/_lib/data-services";
+import { motion } from "framer-motion";
+import { getImgurDirectURL, formatDate } from "@/app/_lib/utils/formatters";
 
 export default function ReviewsPage() {
   const [reviews, setReviews] = useState([]);
@@ -12,98 +12,133 @@ export default function ReviewsPage() {
   useEffect(() => {
     async function loadReviews() {
       try {
-        const data = await fetchAllReviews(); // fetch all reviews
-        setReviews(data);
+        const res = await fetch("/api/reviews");
+        if (res.ok) {
+          const data = await res.json();
+          setReviews(Array.isArray(data) ? data : []);
+        }
       } catch (err) {
         console.error("Failed to load reviews:", err);
       } finally {
         setLoading(false);
       }
     }
-
     loadReviews();
   }, []);
 
-  if (loading) {
-    return (
-      <section className="relative w-full min-h-screen flex items-center justify-center">
-        <div
-          className="fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: "url('/imgs/p2.jpeg')" }}
-        />
-        <div className="fixed inset-0 -z-10 bg-black/40 backdrop-blur-sm" />
-        <p className="text-gray-200 text-lg tracking-wide">
-          Loading reviews...
-        </p>
-      </section>
-    );
-  }
+  if (loading) return null;
 
   return (
-    <section className="relative w-full min-h-screen px-5 py-16">
-      {/* Background */}
-      <div
-        className="fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/imgs/p2.jpeg')" }}
-      />
-      <div className="fixed inset-0 -z-10 bg-black/40 backdrop-blur-sm" />
+    <div className="min-h-screen bg-bg-primary pb-20">
+      <div className="max-w-3xl mx-auto px-5 pt-24">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-12 text-center"
+        >
+          <p
+            className="text-text-muted text-xs tracking-[0.3em] uppercase font-mono-ui mb-3"
+            style={{ fontFamily: "var(--font-dm-mono)" }}
+          >
+            Reading List
+          </p>
+          <h1
+            className="text-text-primary text-4xl md:text-5xl font-light mb-4"
+            style={{ fontFamily: "var(--font-cormorant)" }}
+          >
+            Book Reviews
+          </h1>
+          <p className="text-text-secondary text-base max-w-md mx-auto leading-relaxed">
+            Thoughtful readings and honest reflections on Bengali and world
+            literature.
+          </p>
+        </motion.div>
 
-      {/* Header */}
-      <div className="text-center mb-10 max-w-2xl mx-auto">
-        <h1 className="text-white text-4xl font-extrabold tracking-tight mb-2">
-          Book Reviews
-        </h1>
-        <p className="text-gray-200 text-lg">
-          Explore what readers are saying about their favorite books.
-        </p>
+        {/* Divider */}
+        <div className="ink-divider mb-10">
+          <span
+            className="text-text-muted text-xs tracking-widest font-accent uppercase"
+            style={{ fontFamily: "var(--font-playfair-sc)" }}
+          >
+            {reviews.length} Reviews
+          </span>
+        </div>
+
+        {/* Reviews list */}
+        <div className="flex flex-col gap-5">
+          {reviews.map((rev, i) => (
+            <motion.div
+              key={rev._id}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.05 }}
+            >
+              <Link href={`/reviews/${rev._id}`}>
+                <div className="flex gap-5 p-5 rounded-xl bg-bg-surface border border-border quote-card-hover group">
+                  {/* Book cover */}
+                  {rev.bookImage ? (
+                    <img
+                      src={getImgurDirectURL(rev.bookImage)}
+                      alt={rev.bookName}
+                      className="w-16 h-24 object-cover rounded-lg border border-border flex-shrink-0"
+                    />
+                  ) : (
+                    <div className="w-16 h-24 bg-bg-primary rounded-lg border border-border flex items-center justify-center flex-shrink-0 text-text-muted text-2xl select-none">
+                      📖
+                    </div>
+                  )}
+
+                  {/* Content */}
+                  <div className="flex-1 min-w-0 flex flex-col justify-between">
+                    <div>
+                      <h2
+                        className="text-text-primary text-xl font-light group-hover:text-accent-gold transition-colors"
+                        style={{ fontFamily: "var(--font-cormorant)" }}
+                      >
+                        {rev.bookName}
+                      </h2>
+                      <p className="text-text-secondary text-sm mt-0.5">
+                        by {rev.authorName}
+                      </p>
+                      <p className="text-text-muted text-sm mt-2 line-clamp-2 leading-relaxed">
+                        {rev.review}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-3 mt-3">
+                      <span
+                        className="text-accent-gold text-xs font-mono-ui"
+                        style={{ fontFamily: "var(--font-dm-mono)" }}
+                      >
+                        {"★".repeat(Math.min(Math.round(rev.rating), 5))}{" "}
+                        {rev.rating}
+                      </span>
+                      <span className="text-text-muted text-xs">·</span>
+                      <span className="text-text-muted text-xs font-mono-ui">
+                        {rev.reviewerName}
+                      </span>
+                      {rev.reviewDate && (
+                        <>
+                          <span className="text-text-muted text-xs">·</span>
+                          <span className="text-text-muted text-xs font-mono-ui">
+                            {formatDate(rev.reviewDate)}
+                          </span>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+
+        {reviews.length === 0 && (
+          <p className="text-text-muted text-center py-16 text-sm">
+            No reviews available yet.
+          </p>
+        )}
       </div>
-
-      {/* Reviews List */}
-      <div className="max-w-3xl mx-auto flex flex-col gap-5">
-        {reviews.map((rev) => (
-          <Link key={rev._id} href={`/reviews/${rev._id}`}>
-            <div className="p-5 rounded-xl bg-white/10 backdrop-blur-sm border border-white/10 shadow-md hover:scale-105 transition-transform cursor-pointer flex gap-4">
-              {rev.bookImage && (
-                <img
-                  src={getImgurDirectURL(rev.bookImage)}
-                  alt={rev.bookName}
-                  className="w-20 h-28 object-cover rounded-lg shadow-sm"
-                />
-              )}
-              <div className="flex flex-col justify-between">
-                <h2 className="text-white text-xl font-semibold tracking-tight">
-                  {rev.bookName}{" "}
-                  <span className="text-blue-200 text-sm font-light">
-                    by {rev.authorName}
-                  </span>
-                </h2>
-                <p className="text-gray-300 text-sm mt-1 line-clamp-2">
-                  {rev.review}
-                </p>
-                <p className="text-blue-200 text-sm mt-2">
-                  ⭐ {rev.rating} • {rev.reviewerName}
-                </p>
-              </div>
-            </div>
-          </Link>
-        ))}
-      </div>
-
-      {reviews.length === 0 && (
-        <p className="text-gray-300 text-center mt-12 tracking-wide">
-          No reviews available.
-        </p>
-      )}
-    </section>
+    </div>
   );
-}
-
-function getImgurDirectURL(url) {
-  if (!url) return "";
-  // Check if it's an imgur page link
-  if (url.includes("imgur.com") && !url.includes("i.imgur.com")) {
-    const id = url.split("/").pop(); // last segment
-    return `https://i.imgur.com/${id}.jpg`; // assume jpg
-  }
-  return url; // already direct
 }
